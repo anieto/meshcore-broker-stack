@@ -6,7 +6,7 @@
       "username": "corescope",
       "password": "CHANGE_ME_STRONG_PASSWORD",
       "topics": ["meshcore/#"],
-      "iataFilter": ["SAT", "AUS", "HOU", "DFW", "ELP", "ABI", "AMA", "MFE", "SJT", "TXK", "CRP", "ACT", "TYR", "LBB", "MAF", "DRT", "UVA", "LRD"]
+      "iataFilter": ["SAT", "AUS", "HOU", "DFW", "ELP", "ABI", "AMA", "MFE", "SJT", "TXK", "CRP", "ACT", "TYR", "LBB", "MAF", "DRT", "UVA", "LRD", "BPT"]
     }
   ],
   "defaultRegion": "AUS",
@@ -38,7 +38,8 @@
     "MAF": "Midland-Odessa, TX",
     "DRT": "Del Rio, TX",
     "UVA": "Uvalde / Winter Garden, TX",
-    "LRD": "Laredo, TX"
+    "LRD": "Laredo, TX",
+    "BPT": "Beaumont-Port Arthur, TX"
   },
   "iataAliases": { "GGG": "TYR", "EGP": "UVA" },
   "regionQuickPicks": [
@@ -46,7 +47,7 @@
     { "name": "South Texas", "description": "San Antonio down to the border and the coast.", "regions": ["SAT", "CRP", "LRD", "MFE", "UVA", "DRT"] },
     { "name": "West Texas", "description": "El Paso, the Permian Basin and the Panhandle.", "regions": ["ELP", "MAF", "SJT", "ABI", "LBB", "AMA"] },
     { "name": "North Texas", "description": "Dallas-Fort Worth, Waco and Texarkana.", "regions": ["DFW", "ACT", "TXK"] },
-    { "name": "East Texas", "description": "Houston, Tyler-Longview and Texarkana.", "regions": ["HOU", "TYR", "TXK"] }
+    { "name": "East Texas", "description": "Houston, Beaumont-Port Arthur, Tyler-Longview and Texarkana.", "regions": ["HOU", "BPT", "TYR", "TXK"] }
   ],
   "rfParams": {
     "nodesUrl": "https://map.meshcore.io/api/v1/nodes",
