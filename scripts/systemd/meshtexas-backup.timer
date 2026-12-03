@@ -1,0 +1,10 @@
+[Unit]
+Description=Run the MeshTexas backup nightly at 3:00
+
+[Timer]
+OnCalendar=*-*-* 03:00:00
+Persistent=true
+RandomizedDelaySec=2min
+
+[Install]
+WantedBy=timers.target

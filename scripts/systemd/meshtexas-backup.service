@@ -1,0 +1,12 @@
+[Unit]
+Description=MeshTexas nightly backup (CoreScope, broker, livemap, config, D1)
+Wants=network-online.target docker.service
+After=network-online.target docker.service
+RequiresMountsFor=/mnt/backups
+
+[Service]
+Type=oneshot
+ExecStart=/opt/stacks/texasmeshcore/scripts/backup.sh
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7

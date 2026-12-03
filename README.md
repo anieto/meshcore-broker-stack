@@ -319,6 +319,21 @@ concurrently:
 0 4 * * 0 /opt/meshcore/scripts/backup-and-update.sh >> /var/log/meshcore-update.log 2>&1
 ```
 
+**Current server (systemd timer).** The MeshTexas server now uses
+`scripts/backup.sh`, run nightly at 3:00 by `scripts/systemd/meshtexas-backup.timer`.
+It writes one folder per run to `/mnt/backups/meshtexas` with the CoreScope and
+user-account databases, the broker database, config and `.env` files, the newest
+livemap archive, a D1 export and Ghost. It keeps 3 days and sends an ntfy alert
+on failure. Install the units with:
+```bash
+sudo cp scripts/systemd/meshtexas-backup.* /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable --now meshtexas-backup.timer
+```
+Databases are copied with `sqlite3 "VACUUM INTO …"` from a read-only mount, not
+`.backup`: the backup API starts over every time CoreScope writes, so on a large,
+busy `meshcore.db` it never finished. `VACUUM INTO` copies one snapshot in a single
+pass, about a minute for a 6 GB database.
+
 **View logs:**
 ```bash
 docker compose logs -f broker      # broker connections/auth
